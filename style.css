@@ -1,0 +1,96 @@
+/* Password Manager - style.css
+This file contais all the visual styling for the Password Manager System
+
+The file is structured in the following order:
+1. Base and body styles
+2. Heading styles 
+3. Utility classes (e.g. is-hidden)
+4. Layout helpers
+5. Form element styles 
+6. Interactive element styles
+7. Component-specific styles
+
+*/
+
+/* 
+    Base Page Style 
+
+    This section sets the global font, margin and line height for the entire page
+*/ 
+body
+{
+
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
+    line-height: 1.4;
+
+}
+
+/* 
+Heading Styles
+
+Resets the default browser margin on the h1, h2 and h3 elements
+to help align heading with their surround content
+
+*/
+h1, h2, h3
+{
+
+    margin: 0 0 10px 0;
+
+}
+
+/* hide / show utility that has been implemented to certain features in the html */
+.is-hidden 
+{
+
+    display: none;
+
+}
+
+/* applies a consisten bottom margin to all div eleemtns on the page to create better vertical spacing */
+div
+{
+
+    margin-bottom: 14px;
+
+}
+
+/* input box styling */
+input
+{
+
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    margin: 5px 0 10px 0;
+
+}
+
+/* button styling */
+button 
+{
+
+    padding: 10px 15px;
+    margin: 5px 5px 5px 0;
+    cursor: pointer;
+
+}
+
+/* styles the container div that hold the list of credentials in the vault view*/
+#credentialList
+{
+
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+
+}
+
+#loginMessage
+{
+
+    color: red;
+
+}

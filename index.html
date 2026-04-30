@@ -1,0 +1,207 @@
+<!-- 
+ Password Manager - index.html
+ 
+ This is the main HTML file that structures the whole Password Manager System.
+
+ It is divided into two primary sections:
+ 1. loginSecion - The login screen shown on page load
+ 2. appSection - The main app UI, which is hidden until the user is authenticated
+
+ External libraries -
+ CryptoJS is loaded for AES encrpytion and decryption of the stored credentials and is used in script.js
+
+ Stylesheet -
+ style.css provides all the visual styling of the system
+
+ Script -
+ script.js contains all the application logic and is loaded at the bottom of <body> so there are no conflicts between the DOM and the JavaScript
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <title> Password Manager </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- link to external stylesheet -->
+    <link rel = "stylesheet" href = "style.css">
+    <!-- CryptoJS library provides AES encryption functions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+
+</head>
+
+<body>
+
+<h2>Password Manager</h2>
+
+<!-- 
+Login Section
+
+This section is visable by default when the page initially loads.
+This page contains:
+- A password input for the master password
+- A login button that is linked via Javascript
+- An element used to display error messages
+
+As soon as the user logs in, this section is hidden using the 
+'is-hidden' class and the main page is shown.
+-->
+<div id="loginSection">
+
+    <h3>Login</h3>
+    <!-- Master password input that is checked against the stored master password in the JavaScript -->
+    <input type="password" id="masterPassword" placeholder="Enter master password">
+    <button id="loginBtn">Login</button>
+    <!-- Displays login error messages -->
+    <p id="loginMessage"></p>
+
+</div>
+
+<!-- 
+ App Section 
+
+ This is the main application interface. Hidden on initial page load using the 'is-hidden' class
+
+ This section is revealed after login and contains three sub-views:
+ 1. vaultViewer - browse and search for stored credentials
+ 2. addFunc - Add or edit credentials
+ 3. settingsViewer - export, import or delete all saved credentials
+-->
+
+<div id = "appSection" class = "is-hidden">
+
+    <!-- 
+    Navigation header
+        
+    Contains the app title and four navigation buttons
+    Each button is linked to JavaScript that calls showView()
+    to switch between the vault, add, and settings panels
+    The Logout button hides this section and shows the login screen again
+    -->
+
+    <div id = "header">
+
+        <h1>
+
+            Password Manager
+
+        </h1>
+
+         <!-- Navigation buttons that each switches the active view -->
+        <button id = "VaultButton"> Vault </button>
+        <button id = "AddButton"> Add </button>
+        <button id = "SettingsButton"> Settings </button>
+          <!-- Logout clears the session state and returns to the login screen -->
+        <button id = "LogoutButton"> Logout </button>
+
+    </div>
+
+    <!-- 
+    Vault viewer
+        
+    This is the default view shown after login and provides two features:
+        1. Search — Filter credentials by site name using a text input
+        2. Credential List — Displays all the stored credentials as a dynamic list
+ 
+    The list is rendered by the renderCredentials() function in the JavaScript
+    Each credential entry includes Show and Hide, Edit, and Delete buttons
+ 
+    The empty paragraph is shown when no credentials are stored
+    -->
+
+    <div id = "vaultViewer">
+
+        <h3> Search by Site Name </h3>
+        <!-- Search input allows the user to type a site name to filter credentials -->
+        <input id = "searchSite" placeholder= " Enter site name ">
+        <button id = "searchButton"> Search </button>
+        <button id = "clearButton"> Clear </button>
+        <!-- Displays search results or a "not found" message -->
+        <p id = "searchResult"></p>
+
+        <h3> Stored Credentials </h3>
+        <div id = "credentialList"> </div>
+        <p id = "empty" class = "is-hidden"> No credentials saved yet. </p>
+
+    </div>
+
+    <!-- 
+    ADD / EDIT CREDENTIAL VIEW
+        
+    Hidden by default and is shown when the user clicks add or edit on a credential
+ 
+    This section contains three input fields:
+    - Site name
+    - Username
+    - Password with a live password strength indicator
+ 
+    Behaviour:
+    - In Add mode this creates a new credential and stores it
+    - In Edit mode this fills fields with existing data and updates on save
+ 
+    The cancelEditButton is only visible in edit mode. It resets the form and
+    returns to the vault without saving changes
+ 
+    The password strength indicator updates live as the user types via an 
+    event listener on the password field in JavaScript.
+    -->
+
+    <div id="addFunc" class = "is-hidden">
+
+        <h3>Add Credential</h3>
+
+        <!-- Input fields for new or edited credential data -->
+        <input id="siteName" placeholder="Site name">
+        <input id="username" placeholder="Username">
+        <input id="password" placeholder="Password">
+
+        <!-- Live password strength indicator -->
+        <p>Password strength: <span id="strength">N/A</span></p>
+        
+        <button id="addBtn">Add Credential</button>
+
+         <!-- Only visible during edit mode allows the user to cancel the edit and returns to vault -->
+        <button id = "cancelEditButton" class = "is-hidden"> Cancel Edit </button>
+
+    </div>
+
+    <!-- 
+    Settings Viewer
+        
+    Hidden by default then shown when the user clicks Settings.
+ 
+    Provides three utility actions:
+    1. Export JSON allows the user to download an encrypted JSON file of all credentials
+    2. Import JSON allows the user to load credentials from a previously exported JSON file
+    3. Delete All allows the user to wipe all credentials from storage
+ 
+    The file input for import is kept hidden and triggered when required
+    (when the Import JSON button is clicked) to keep the UI clean
+ 
+    -->
+
+    <div id = "settingsViewer" class = "is-hidden">
+
+        <h3> Settings </h3>
+
+        <button id = "exportButton"> Export JSON </button>
+        <p id = "exportMessage"> </p>
+
+        <input id = "importFile" type = "file" accept = "application/json" class = "is-hidden">
+        <button id = "importButton"> Import JSON </button>
+        <p id = "importMessage"> </p>
+
+        <!-- Clears all the credentials from storageManager and localStorage-->
+        <button id = "deleteButton"> Delete all credentials </button>
+        <p id = "deleteMessage"> </p>
+
+    </div>
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
